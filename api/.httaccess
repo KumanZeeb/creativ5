@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Block direct access to PHP files
+    RewriteCond %{THE_REQUEST} ^.+?\ [^?]+\.php[?\ ]
+    RewriteRule \.php$ - [F]
+    
+    # Allow API endpoints
+    RewriteRule ^gallery$ gallery.php [L]
+    RewriteRule ^testimonials$ testimonials.php [L]
+</IfModule>
+
+<Files *.php>
+    Order Deny,Allow
+    Deny from all
+</Files>
